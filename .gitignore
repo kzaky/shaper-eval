@@ -1,0 +1,6 @@
+# Raw run logs can contain local context (paths, emails). Never commit them.
+*.jsonl
+review.csv
+report*.md
+scores*.csv
+__pycache__/

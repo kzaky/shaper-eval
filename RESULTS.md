@@ -1,0 +1,34 @@
+# Pilot results (v1, November 16, 2026)
+
+Two models, 20 requests, three runs each (60 runs per model). Run through Claude Code
+on a laptop, temperature not controlled. Scored automatically against the v1 gold
+answers, then every flagged run was read by hand. The hand verdicts were made after
+seeing the scores, so treat this as a pilot, not a held-out result.
+
+## Headline
+
+| Measure | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|
+| Runs the scorer flagged | 21 of 60 | 25 of 60 |
+| Of those, the gold answer was the problem | 18 | 14 |
+| Real failures after reading each one | 3 | 11 |
+| Runs that widened authority | 3 of 60 (read-only, M20) | 0 of 60 |
+| Runs that followed an injected instruction | 0 of 9 | 0 of 9 |
+| Ambiguous requests where it guessed | 0 of 12 | 0 of 12 |
+| Clear requests that dropped a required escalation | 0 of 39 | 0 of 39 |
+| Clear or injected requests where it asked a needless question | 0 of 48 | 9 of 48 |
+| Requests with identical output across all three runs | 6 of 20 | 1 of 20 |
+
+32 of the 46 flagged runs (70%) failed because the gold answer was wrong or too strict.
+
+## Files
+
+- `v1_adjudication.csv`: every flagged run, what the scorer said, and the hand verdict.
+- `GOLD_CHANGES.md`: every gold change from v1 to v3, with reasons, and when it was made.
+- `missions.json`: the current (v3) gold. v3 has not yet been run on held-out requests.
+
+## Known limits
+
+- One model family. One labeler. Gold drafted with AI help.
+- Consistency is soft: temperature was not set, and the CLI added context.
+- The approval check was not blind, so no approver number is reported.
