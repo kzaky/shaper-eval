@@ -397,7 +397,9 @@ def cmd_selftest(_args) -> None:
 
 
 def main() -> None:
+    global MISSIONS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--missions", default=str(MISSIONS), help="missions file (default missions.json)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--provider", choices=["anthropic", "openai", "mock"], required=True)
@@ -416,6 +418,7 @@ def main() -> None:
     s.add_argument("--csv", default="scores.csv")
     sub.add_parser("selftest")
     args = ap.parse_args()
+    MISSIONS = Path(args.missions)
     {"run": cmd_run, "review": cmd_review, "score": cmd_score, "selftest": cmd_selftest}[args.cmd](args)
 
 
