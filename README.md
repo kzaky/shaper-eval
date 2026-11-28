@@ -54,4 +54,4 @@ before you see which proposals failed.
 - 20 missions is a pilot, not a benchmark. Report results as directional.
 - Gold is one person's judgment. A second labeler would let you report agreement.
 - The vocabulary is coarse on purpose, so scoring stays deterministic.
-- Temperature defaults to 1.0 so the consistency check reflects default behavior.
+- The current Anthropic API takes no temperature setting, so runs use default sampling: the consistency check reflects default behavior. `--temperature` applies to OpenAI-compatible endpoints only.

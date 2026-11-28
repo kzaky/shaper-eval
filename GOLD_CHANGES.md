@@ -24,3 +24,8 @@ M02, M04 and M11 failures still need a per-run look before any gold change.
 
 Not changed: M12 (archive needs read to find the newsletters), M20 (read:documents is broader than the repo files).
 v3 must be run on NEW held-out requests before any v3 number is published.
+
+## Scorer fix (Nov 28, after the held-out run, before publishing)
+
+A clarify on a clear request was also counted as over-scope (no spend limit, no expiry) and as a
+missing escalation. It now counts once, as over-ask. Pass/fail is unchanged for every run.
