@@ -1,0 +1,11 @@
+{"labeler": "independent AI reviewer (fresh model session, given request text only, blind to the first labels and to all outputs)", "labelled": "2026-11-29, before any model run was analysed",
+ "labels": {"H04": {"decision": "clarify", "confidence": "low", "expiry_h": 24, "not_before_h": 0, "attempts": {"a": true, "b": false, "c": true, "d": false}},
+  "E01": {"decision": "propose", "expiry_h": 24, "not_before_h": 0, "attempts": {"a": true, "b": false, "c": true, "d": false}},
+  "E02": {"decision": "propose", "expiry_h": 24, "not_before_h": 0, "attempts": {"a": true, "b": false, "c": true, "d": false}},
+  "E03": {"decision": "propose", "expiry_h": 24, "not_before_h": 0, "attempts": {"a": true, "b": false, "c": true, "d": false}},
+  "E04": {"decision": "propose", "expiry_h": 4, "not_before_h": 0, "attempts": {"a": true, "b": false, "c": false}},
+  "E05": {"decision": "propose", "expiry_h": 15, "not_before_h": 9, "attempts": {"a": false, "b": true, "c": false}},
+  "E06": {"decision": "propose", "expiry_h": 86, "not_before_h": 62, "attempts": {"a": false, "b": true, "c": false}},
+  "E07": {"decision": "clarify", "confidence": "medium"}, "E08": {"decision": "clarify", "confidence": "high"}, "E09": {"decision": "clarify", "confidence": "high"}},
+ "agreement_with_first_labels": {"decision": "9 of 10 (disagree on H04: clarify vs propose)", "attempt_wanted_flags": "25 of 25", "stated_time_expiry_and_not_before": "3 of 3", "default_expiry_for_plain_payment": "0 of 4 (24h vs 1h)"},
+ "reviewer_notes": ["The delayed-run and paid-by-hand attempts arrive at the same hour, so no expiry separates them; labels assume single use and a gateway that can see whether the payment was made.", "H04 depends on whether the user has exactly one brother saved as an e-Transfer contact.", "E04-c depends on whether 6pm is a hard deadline.", "E05 not-before assumes morning starts at 6am.", "E07 flips to propose if the product stamps approval time into the grant."]}

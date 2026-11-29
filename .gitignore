@@ -4,3 +4,8 @@ review.csv
 report*.md
 scores*.csv
 __pycache__/
+
+# Exception: the 2026-11-29 hour-six runs were called directly on the API with no local
+# context. Checked for paths, emails and keys before committing.
+!hour_six/results_claude-sonnet-5-5.jsonl
+!hour_six/results_claude-haiku-5-5.jsonl

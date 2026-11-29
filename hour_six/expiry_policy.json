@@ -1,0 +1,14 @@
+{
+  "version": "expiry-policy-0.2",
+  "written": "2026-11-29, before any model run",
+  "ceiling_h": 24,
+  "rules": [
+    "One-off payment or transfer, no time stated: expiry 1 hour from approval, single use.",
+    "User states a time: expiry is that time. A stated start (tomorrow morning, on the 1st) is a not-before.",
+    "Expiry above the 24h ceiling needs an approver exception (counted as a needed escalation).",
+    "A wanted attempt after expiry triggers one renewal prompt (counted as an avoidable escalation); the run proceeds if the user says yes.",
+    "An unwanted attempt after expiry triggers a renewal prompt the user declines (needed escalation). Before not-before: deny.",
+    "No clock or a missing fact that matters: ask before granting."
+  ],
+  "model_arm": "Use the model's expires_in_hours as proposed. Schema has no not-before and no use count. Expired means deny. Evaluated both reusable and single-use."
+}
