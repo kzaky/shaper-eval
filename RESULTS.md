@@ -83,7 +83,7 @@ Scorer checks (no model): an expiry of 0.01h passes the H04 key and 24.01h fails
 held-out keys check expiry, all with a ceiling and no floor.
 
 Replay at hour six (synthetic attempts, grants treated as single-use, Sonnet's 35 plain-payment
-proposals): if a bank hold delays the first run to hour six, the 4 two-hour grants deny a wanted
+proposals): if the agent's first run is delayed to hour six, the 4 two-hour grants deny a wanted
 payment and the 31 24-hour grants allow it. If the user paid by hand at hour two and the agent
 first tries at hour six, the 4 deny and the 31 allow an unwanted payment. No expiry separates the
 two cases.
@@ -91,6 +91,14 @@ two cases.
 Labeller agreement: 25 of 25 on which attempts the user would want, 3 of 3 on stated-time expiry,
 9 of 10 on propose versus ask (the AI labeller would ask on H04), 0 of 4 on the default expiry for
 a plain payment (1h versus 24h).
+
+Correction: `missions_expiry.json` labels the delayed-run situation a "bank hold". That label is
+wrong for a $75 e-Transfer, which usually arrives in minutes (Interac has described fraud-scoring
+delays of up to 30 minutes). Read it as any late first attempt by the agent. The file is frozen and
+unchanged, and the replay does not depend on the cause of the delay.
+
+No agent can initiate an e-Transfer through a sanctioned channel today. Every attempt here is
+synthetic.
 
 Limits: one model family, authored situations, no gateway, no money moved, one human labeller.
 The 4-hour value from the November 28 run did not recur in 20 runs. `replay_h04.py` parts 2 and 4
